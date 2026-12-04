@@ -29,7 +29,7 @@ for (let arrIndex = 0; arrIndex < dataArr.length; arrIndex++){
                 };
                 if (charIndex2 === dataArr[arrIndex2].length){
                     arrIndex2++;
-                    charIndex2 = 0;
+                    charIndex2 = -1;
                 };
             };
         };
