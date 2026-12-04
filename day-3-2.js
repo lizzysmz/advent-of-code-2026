@@ -1,7 +1,7 @@
 import fs from 'fs';
 
 const txt = fs.readFileSync('day-3-data.txt', 'utf8');
-const testArr = txt.trim().split(/\r?\n/).map(string => string);
+const dataArr = txt.trim().split(/\r?\n/).map(string => string);
 
 let squareNumber = 0;
 
@@ -18,16 +18,16 @@ function checkCoords(arr1, char1, arr2, char2, array){
     };
 };
 
-for (let arrIndex = 0; arrIndex < testArr.length; arrIndex++){
-    for (let charIndex =0; charIndex < testArr[arrIndex].length; charIndex++){
-        if ((testArr[arrIndex])[charIndex] === "#"){
+for (let arrIndex = 0; arrIndex < dataArr.length; arrIndex++){
+    for (let charIndex =0; charIndex < dataArr[arrIndex].length; charIndex++){
+        if ((dataArr[arrIndex])[charIndex] === "#"){
             let charIndex2 = charIndex+1;
             let arrIndex2 = arrIndex;
-            for (charIndex2; arrIndex2 < testArr.length; charIndex2++){
-                if ((testArr[arrIndex2])[charIndex2] === "#"){
-                    checkCoords(arrIndex, charIndex, arrIndex2, charIndex2, testArr);
+            for (charIndex2; arrIndex2 < dataArr.length; charIndex2++){
+                if ((dataArr[arrIndex2])[charIndex2] === "#"){
+                    checkCoords(arrIndex, charIndex, arrIndex2, charIndex2, dataArr);
                 };
-                if (charIndex2 === testArr[arrIndex2].length){
+                if (charIndex2 === dataArr[arrIndex2].length){
                     arrIndex2++;
                     charIndex2 = 0;
                 };
