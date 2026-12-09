@@ -1,45 +1,35 @@
-const stringArr = '??bg?v??';
-
-/*const stringArr =
-    ['rgbrgbrgbr',
+const stringArr = ['rgbrgbrgbr',
     '?rv',
     'o??v???y',
     '??bg?v??',
     '??b?????',
-    '???']*/
+    '???'];
 
+let totalInstructions = 0;
 
-function identifyCharIndex(stringArr){
+function identifyCharIndex(string){
     let charIndexArr = [];
-    for (let index = 0; index < stringArr.length; index++){
-        if (stringArr[index] != '?'){
+    for (let index = 0; index < string.length; index++){
+        if (string[index] != '?'){
             charIndexArr.push(index);
         };
     };
     return charIndexArr;
 };
 
-function checkPosition(stringArr, modNum){
-    const charIndexArr = identifyCharIndex(stringArr);
+function checkPosition(string, modNum){
+    const charIndexArr = identifyCharIndex(string);
     let sequenceFound = true;
-    let iterNum = charIndexArr[0];
     for (let index = 0; index < charIndexArr.length; index++){
         let sequenceNum = charIndexArr[index] % modNum;
-        iterNum = (charIndexArr[index] - sequenceNum)/modNum;
-        if (stringArr[sequenceNum] != '?'){
-            if (stringArr[charIndexArr[index]] != stringArr[sequenceNum]){
-                sequenceFound = false;
-                break;
-            };
-        };
-        if (iterNum > 1){
-            for (let i=1; i < iterNum; i++){
-                testIndex = sequenceNum + (i * modNum);
-                if (stringArr[testIndex] != '?'){
-                    if (stringArr[charIndexArr[index]] != stringArr[testIndex]){
-                        sequenceFound = false;
-                        break;
-                    };
+        let iterNum = (charIndexArr[index] - sequenceNum)/modNum;
+        
+        for (let i=0; i < iterNum; i++){
+            testIndex = sequenceNum + (i * modNum);
+            if (string[testIndex] != '?'){
+                if (string[charIndexArr[index]] != string[testIndex]){
+                    sequenceFound = false;
+                    break;
                 };
             };
         };
@@ -47,16 +37,20 @@ function checkPosition(stringArr, modNum){
     return sequenceFound;
 };
 
-function findSequenceLength(stringArr){
+function findSequenceLength(string){
     let sequenceFound = false;
     let sequenceLength = 1;
     while (sequenceFound === false){
-        sequenceFound = checkPosition(stringArr, sequenceLength);
-        if (sequenceFound === true){
-            console.log("Sequence length is " + sequenceLength);
+        sequenceFound = checkPosition(string, sequenceLength);
+        if (sequenceFound === false){
+            sequenceLength++;
         };
-        sequenceLength++;
     };
+    return sequenceLength;
 };
 
-findSequenceLength(stringArr);
+for (i of stringArr){
+    totalInstructions = totalInstructions + findSequenceLength(i);
+};
+
+console.log(totalInstructions);
