@@ -1,9 +1,6 @@
-const stringArr = ['rgbrgbrgbr',
-    '?rv',
-    'o??v???y',
-    '??bg?v??',
-    '??b?????',
-    '???'];
+import fs from 'fs';
+const txt = fs.readFileSync('day-4-data.txt', 'utf8')
+const stringArr = txt.trim().split(/\r?\n/).map(string => string);
 
 let totalInstructions = 0;
 
@@ -25,7 +22,7 @@ function checkPosition(string, modNum){
         let iterNum = (charIndexArr[index] - sequenceNum)/modNum;
         
         for (let i=0; i < iterNum; i++){
-            testIndex = sequenceNum + (i * modNum);
+            let testIndex = sequenceNum + (i * modNum);
             if (string[testIndex] != '?'){
                 if (string[charIndexArr[index]] != string[testIndex]){
                     sequenceFound = false;
@@ -49,7 +46,7 @@ function findSequenceLength(string){
     return sequenceLength;
 };
 
-for (i of stringArr){
+for (let i of stringArr){
     totalInstructions = totalInstructions + findSequenceLength(i);
 };
 
