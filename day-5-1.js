@@ -1,5 +1,3 @@
-buttonsArray = ['9', '*9', '/2', '1->9', 'oct', 'bksp']
-
 function calculateA(currentNumber, A){
     return Number(String(currentNumber) + String(A));
 };
@@ -29,10 +27,10 @@ function calculateOctal(currentNumber){
         
         newNumber = String(remainder) + newNumber;
     }
-    return(newNumber);
+    return(Number(newNumber));
 }
 
-function bksp(currentNumber){
+function calculateBKSP(currentNumber){
     if (currentNumber.length === 1){
         currentNumber = 0;
     }
@@ -41,6 +39,46 @@ function bksp(currentNumber){
     };
     
     return currentNumber
-
-    
 }
+
+function checkIteration(i){
+    currentNumber = functionArr[i]();
+    if (numberArr.includes(currentNumber) === false){
+        numberArr.push(currentNumber)
+        totalNumber = totalNumber + currentNumber
+    };
+}
+
+let stringArr = ['9', '*9', '/2', '1->9', 'oct', 'bksp'];
+let currentNumber = 0;
+let numberArr = [];
+let totalNumber = 0;
+
+let functionArr = [
+    () => calculateA(currentNumber, 9),
+    () => calculateMultA(currentNumber, 9), 
+    () => calculateDivA(currentNumber, 2), 
+    () => calculateAtoB(currentNumber, 1, 9), 
+    () => calculateOctal(currentNumber), 
+    () => calculateBKSP(currentNumber)
+];
+
+for (let i= 0; i < functionArr.length; i++){
+    currentNumber = 0;
+    checkIteration(i);
+    let currentNumber1 = currentNumber;
+
+    for (let i= 0; i < functionArr.length; i++){
+        currentNumber = currentNumber1;
+        checkIteration(i);
+        let currentNumber2 = currentNumber;
+
+        for (let i= 0; i < functionArr.length; i++){
+            currentNumber = currentNumber2;
+            checkIteration(i);
+        };
+    };
+};
+
+console.log(totalNumber);
+
