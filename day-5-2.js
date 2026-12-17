@@ -33,7 +33,7 @@ function calculateOctal(currentNumber){
 }
 
 function calculateBKSP(currentNumber){
-    if (currentNumber.length === 1){
+    if (String(currentNumber).length === 1){
         currentNumber = 0;
     }
     else{
